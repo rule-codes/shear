@@ -47,7 +47,7 @@ extension Shear: Sendable where Scalar: Sendable {}
             let source = try c.decode(Int.self, forKey: .source)
             let factor = try c.decode(Scalar.self, forKey: .factor)
             do {
-                try self.init(target: Axis(target), source: Axis(source), factor: Scale(factor))
+                try self.init(target: Axis.init(Ordinal(UInt(bitPattern: target))), source: Axis.init(Ordinal(UInt(bitPattern: source))), factor: Scale(factor))
             } catch {
                 throw DecodingError.dataCorrupted(
                     .init(

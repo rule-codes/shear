@@ -19,7 +19,7 @@ extension `Shear Tests` {
                 try Shear<2, Double>(target: .primary, source: .primary, factor: Scale(1))
             }
             #expect(throws: Shear<2, Double>.Error.invalidAxis) {
-                try Shear<2, Double>(target: Axis(_unchecked: (), 2), source: .primary, factor: Scale(1))
+                try Shear<2, Double>(target: Axis.init(_unchecked: (), ordinal: Ordinal(UInt(bitPattern: 2))), source: .primary, factor: Scale(1))
             }
         }
 
