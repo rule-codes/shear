@@ -1,6 +1,6 @@
 # shear
 
-Use this package when you need to name, store, compare, invert or serialise an elementary shear of N-dimensional space: one target axis displaced along by a factor times one other source axis. Start from `Shear`. It is only the validated description: to apply a shear to coordinates, use the Shear integration in swift-vector, and to get its matrix, use the one in swift-matrix.
+Use this package when you need to name, store, compare, invert or serialise an elementary shear of N-dimensional space: one target axis displaced along by a factor times one other source axis. Start from `Shear`. It is only the validated description: to apply a shear to coordinates, use the Shear integration in vector, and to get its matrix, use the one in matrix.
 
 ## Laws
 
