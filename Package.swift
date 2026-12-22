@@ -20,8 +20,7 @@ let package = Package(
         .testTarget(
             name: "Shear Tests",
             dependencies: [
-                .target(name: "Shear"),
-                .product(name: "Scale", package: "scale"),
+                .target(name: "Shear")
             ]
         ),
     ],
