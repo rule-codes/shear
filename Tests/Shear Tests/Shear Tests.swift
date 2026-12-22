@@ -14,6 +14,13 @@ extension `Shear Tests` {
             #expect(shear.inverse.inverse == shear)
         }
 
+        @Test func `A horizontal shear moves the first axis along the second, a vertical one the reverse`() throws {
+            let horizontal = try Shear<2, Double>.horizontal(Scale(0.5))
+            let vertical = try Shear<2, Double>.vertical(Scale(0.3))
+            #expect(horizontal == (try Shear<2, Double>(target: .primary, source: .secondary, factor: Scale(0.5))))
+            #expect(vertical == (try Shear<2, Double>(target: .secondary, source: .primary, factor: Scale(0.3))))
+        }
+
         @Test func `Coincident and unchecked out of range axes are rejected`() {
             #expect(throws: Shear<2, Double>.Error.coincidentAxes) {
                 try Shear<2, Double>(target: .primary, source: .primary, factor: Scale(1))

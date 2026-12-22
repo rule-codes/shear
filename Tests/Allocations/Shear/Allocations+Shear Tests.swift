@@ -24,6 +24,20 @@
         }
 
         @Test
+        func `Shear horizontal by hand`() {
+            Self.record("Shear.horizontal(_:)", expected: 0) {
+                do { Benchmark.consume(try Shear<2, Double>.horizontal(Scale(0.5))) } catch {}
+            }
+        }
+
+        @Test
+        func `Shear vertical by hand`() {
+            Self.record("Shear.vertical(_:)", expected: 0) {
+                do { Benchmark.consume(try Shear<2, Double>.vertical(Scale(0.5))) } catch {}
+            }
+        }
+
+        @Test
         func `Shear inverse by hand`() {
             Self.record("Shear.inverse", expected: 0) { Benchmark.consume(Self.shear.inverse) }
         }
